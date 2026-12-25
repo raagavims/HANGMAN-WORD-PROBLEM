@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Strategic consulting landing page prototype." />
+  <title>Consulting · Strategic Growth</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: "#070a0b",
+            panel: "#0d1112",
+            lime: "#c8ff3d",
+            muted: "#8b9590"
+          },
+          fontFamily: {
+            sans: ["Inter", "ui-sans-serif", "system-ui", "sans-serif"]
+          },
+          boxShadow: {
+            lime: "0 0 0 1px rgba(200,255,61,.28), 0 0 30px rgba(200,255,61,.06)"
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: #070a0b;
+      color: #f5f7f5;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    ::selection { background: #c8ff3d; color: #070a0b; }
+    .grid-bg {
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+    .noise {
+      background-image: radial-gradient(rgba(255,255,255,.04) .7px, transparent .7px);
+      background-size: 7px 7px;
+    }
+    .section-line { border-color: rgba(255,255,255,.08); }
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.show { opacity: 1; transform: translateY(0); }
+    .cta {
+      transition: transform .2s ease, background-color .2s ease, color .2s ease, box-shadow .2s ease;
+    }
+    .cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(200,255,61,.12);
+    }
+    .cta:hover .arrow { transform: translateX(5px); }
+    .arrow { display:inline-block; transition: transform .2s ease; }
+    .metric-ring {
+      background: conic-gradient(#c8ff3d var(--value), #202728 0);
+    }
+    .metric-ring::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 9999px;
+      background: #0d1112;
+    }
+    .badge { box-shadow: 0 10px 30px rgba(200,255,61,.1); }
+    input, select, textarea {
+      outline: none;
+      background: #090d0e;
+      border: 1px solid rgba(255,255,255,.1);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(200,255,61,.65);
+      box-shadow: 0 0 0 3px rgba(200,255,61,.08);
+    }
+    input:user-invalid, select:user-invalid, textarea:user-invalid {
+      border-color: rgba(248,113,113,.8);
+    }
+    .comparison::-webkit-scrollbar { height: 5px; }
+    .comparison::-webkit-scrollbar-thumb { background: #303736; border-radius: 999px; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+
+<body class="overflow-x-hidden">
+  <!-- Sticky navigation -->
+  <header id="nav" class="sticky top-0 z-50 border-b section-line bg-[#070a0b]/90 backdrop-blur-xl">
+    <nav class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 lg:px-8">
+      <a href="#top" class="text-xs font-bold tracking-[.28em]">CONSULTING</a>
+      <div class="hidden items-center gap-7 text-[11px] text-gray-400 md:flex">
+        <a class="transition hover:text-white" href="#services">Services</a>
+        <a class="transition hover:text-white" href="#results">Results</a>
+        <a class="transition hover:text-white" href="#clients">Clients</a>
+        <a class="transition hover:text-white" href="#pricing">Pricing</a>
+        <a class="transition hover:text-white" href="#consultation">Contact</a>
+      </div>
+      <a href="#consultation" class="cta rounded-full border border-lime/70 px-4 py-2 text-[10px] font-semibold text-lime">
+        Book a Call <span class="arrow">→</span>
+      </a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- Hero -->
+    <section class="grid-bg relative overflow-hidden border-b section-line">
+      <div class="mx-auto grid max-w-7xl gap-12 px-5 py-20 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-28">
+        <div class="reveal">
+          <p class="mb-5 text-[10px] font-bold tracking-[.25em] text-lime">STRATEGIC CONSULTING</p>
+          <h1 class="max-w-3xl text-5xl font-black leading-[.92] tracking-[-.05em] sm:text-6xl lg:text-7xl">
+            YOUR BUSINESS<br />
+            DOESN'T NEED<br />
+            MORE IDEAS.<br />
+            <span class="text-lime">IT NEEDS<br />BETTER DECISIONS.</span>
+          </h1>
+          <p class="mt-7 max-w-lg text-sm leading-6 text-gray-400">
+            Strategic consulting for businesses ready to turn complexity into measurable growth.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <a href="#consultation" class="cta rounded-full bg-lime px-5 py-3 text-xs font-bold text-black">
+              Book a Consultation <span class="arrow">→</span>
+            </a>
+            <a href="#services" class="cta rounded-full border border-white/20 px-5 py-3 text-xs font-semibold hover:border-white/50">
+              Explore Services
+            </a>
+          </div>
+        </div>
+
+        <div class="reveal rounded-2xl border border-white/10 bg-panel/90 p-5 shadow-2xl">
+          <div class="mb-6 flex items-center gap-2 text-xs font-semibold">
+            <span class="h-2 w-2 rounded-full bg-lime"></span> BUSINESS HEALTH
+          </div>
+          <div class="space-y-5">
+            <div>
+              <div class="mb-2 flex justify-between text-[11px]"><span>Revenue</span><span>82%</span></div>
+              <div class="h-1.5 rounded-full bg-white/10"><div class="h-full w-[82%] rounded-full bg-lime"></div></div>
+            </div>
+            <div>
+              <div class="mb-2 flex justify-between text-[11px]"><span>Efficiency</span><span>68%</span></div>
+              <div class="h-1.5 rounded-full bg-white/10"><div class="h-full w-[68%] rounded-full bg-lime"></div></div>
+            </div>
+            <div>
+              <div class="mb-2 flex justify-between text-[11px]"><span>Retention</span><span>77%</span></div>
+              <div class="h-1.5 rounded-full bg-white/10"><div class="h-full w-[77%] rounded-full bg-lime"></div></div>
+            </div>
+            <div>
+              <div class="mb-2 flex justify-between text-[11px]"><span>Strategy</span><span>91%</span></div>
+              <div class="h-1.5 rounded-full bg-white/10"><div class="h-full w-[91%] rounded-full bg-lime"></div></div>
+            </div>
+          </div>
+          <div class="mt-7 flex items-center gap-4 rounded-xl border border-white/10 p-4">
+            <div class="grid h-9 w-9 place-items-center rounded-lg bg-lime/10 text-lime">↗</div>
+            <div>
+              <div class="text-2xl font-black text-lime">+24.8%</div>
+              <div class="text-[10px] text-gray-500">Projected Growth</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zig-zag narrative -->
+    <section id="services" class="border-b section-line">
+      <div class="mx-auto max-w-7xl px-5 lg:px-8">
+        <article class="reveal grid items-center gap-10 border-b section-line py-16 md:grid-cols-2 md:py-24">
+          <div>
+            <p class="mb-4 text-xs font-bold tracking-[.25em] text-lime">01</p>
+            <h2 class="text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl">Diagnose<br />Before You Build.</h2>
+            <p class="mt-5 max-w-md text-sm leading-6 text-gray-400">Every engagement starts by finding the real constraint. Not the symptom. The constraint.</p>
+          </div>
+          <div class="flex justify-center md:justify-end">
+            <div class="text-center">
+              <div class="metric-ring relative grid h-36 w-36 place-items-center rounded-full" style="--value:73%;">
+                <span class="relative z-10 text-3xl font-black">73%</span>
+              </div>
+              <p class="mt-4 text-[9px] font-bold tracking-[.2em] text-gray-500">OPERATIONAL EFFICIENCY</p>
+            </div>
+          </div>
+        </article>
+
+        <article class="reveal grid items-center gap-10 border-b section-line py-16 md:grid-cols-2 md:py-24">
+          <div class="order-2 md:order-1">
+            <div class="space-y-3 rounded-2xl border border-white/10 bg-panel p-5">
+              <div class="rounded-xl border border-white/10 p-4 text-sm">⌁ &nbsp; 17 Problems</div>
+              <div class="text-center text-gray-600">↓</div>
+              <div class="rounded-xl border border-white/10 p-4 text-sm">⌁ &nbsp; 5 Priorities</div>
+              <div class="text-center text-gray-600">↓</div>
+              <div class="rounded-xl border border-lime/30 bg-lime/5 p-4 text-sm text-lime">⌁ &nbsp; 1 Strategy</div>
+            </div>
+          </div>
+          <div class="order-1 md:order-2 md:pl-12">
+            <p class="mb-4 text-xs font-bold tracking-[.25em] text-lime">02</p>
+            <h2 class="text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl">Simplify<br />The Complex.</h2>
+            <p class="mt-5 max-w-md text-sm leading-6 text-gray-400">We turn fragmented business problems into clear strategic decisions.</p>
+          </div>
+        </article>
+
+        <article class="reveal grid items-center gap-10 py-16 md:grid-cols-2 md:py-24">
+          <div>
+            <p class="mb-4 text-xs font-bold tracking-[.25em] text-lime">03</p>
+            <h2 class="text-3xl font-black uppercase leading-none tracking-tight sm:text-5xl">Execute<br />With Evidence.</h2>
+            <p class="mt-5 max-w-md text-sm leading-6 text-gray-400">Strategy becomes valuable only when it changes the numbers.</p>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="rounded-xl border border-white/10 bg-panel p-5"><span class="text-[10px] text-gray-500">Revenue Growth</span><div class="mt-2 text-2xl font-black text-lime">+31%</div></div>
+            <div class="rounded-xl border border-white/10 bg-panel p-5"><span class="text-[10px] text-gray-500">Cost Reduction</span><div class="mt-2 text-2xl font-black text-lime">-42%</div></div>
+            <div class="rounded-xl border border-white/10 bg-panel p-5"><span class="text-[10px] text-gray-500">ROI Increase</span><div class="mt-2 text-2xl font-black text-lime">2.7×</div></div>
+            <div class="rounded-xl border border-white/10 bg-panel p-5"><span class="text-[10px] text-gray-500">Client Retention</span><div class="mt-2 text-2xl font-black text-lime">91%</div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="border-b section-line">
+      <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="text-[10px] font-bold tracking-[.25em] text-lime">OUR SERVICE TIERS</p>
+          <h2 class="mt-3 text-3xl font-black uppercase tracking-tight sm:text-4xl">Choose the right path for your business.</h2>
+        </div>
+
+        <div class="grid gap-4 lg:grid-cols-3">
+          <div class="reveal rounded-2xl border border-white/10 bg-panel p-6">
+            <p class="text-xs font-bold">FOUNDATION</p>
+            <p class="mt-2 text-xs text-gray-500">For businesses seeking clarity</p>
+            <div class="mt-6 text-3xl font-black">₹1,50,000</div>
+            <p class="text-[10px] text-gray-500">2-week engagement</p>
+            <ul class="mt-7 space-y-3 text-xs text-gray-300">
+              <li>✓ Business diagnostic</li><li>✓ Market analysis</li><li>✓ Strategic roadmap</li><li>✓ Executive consultation</li>
+            </ul>
+            <a href="#consultation" class="cta mt-8 inline-block rounded-full border border-white/20 px-4 py-2 text-[10px] font-semibold">Get Started →</a>
+          </div>
+
+          <div class="reveal rounded-2xl border border-white/10 bg-panel p-6">
+            <p class="text-xs font-bold">GROWTH</p>
+            <p class="mt-2 text-xs text-gray-500">For businesses ready to scale</p>
+            <div class="mt-6 text-3xl font-black">₹2,75,000</div>
+            <p class="text-[10px] text-gray-500">4-week engagement</p>
+            <ul class="mt-7 space-y-3 text-xs text-gray-300">
+              <li>✓ Everything in Foundation</li><li>✓ Growth strategy</li><li>✓ Operational redesign</li><li>✓ KPI architecture</li><li>✓ Implementation roadmap</li>
+            </ul>
+            <a href="#consultation" class="cta mt-8 inline-block rounded-full border border-white/20 px-4 py-2 text-[10px] font-semibold">Get Started →</a>
+          </div>
+
+          <div class="reveal relative rounded-2xl border border-lime/60 bg-panel p-6 shadow-lime">
+            <div class="badge absolute -top-3 right-5 rounded-full bg-lime px-3 py-1 text-[9px] font-black text-black">MOST COMPREHENSIVE</div>
+            <p class="text-xs font-bold">TRANSFORMATION</p>
+            <p class="mt-2 text-xs text-gray-500">For businesses seeking long-term impact</p>
+            <div class="mt-6 text-3xl font-black">₹4,50,000</div>
+            <p class="text-[10px] text-gray-500">8-week engagement</p>
+            <ul class="mt-7 space-y-3 text-xs text-gray-300">
+              <li>✓ Everything in Growth</li><li>✓ Executive advisory</li><li>✓ Organizational strategy</li><li>✓ Implementation support</li><li>✓ Weekly leadership sessions</li>
+            </ul>
+            <a href="#consultation" class="cta mt-8 inline-block rounded-full bg-lime px-4 py-2 text-[10px] font-bold text-black">Get Started →</a>
+          </div>
+        </div>
+
+        <div class="reveal mt-16">
+          <div class="mb-4 flex items-end justify-between">
+            <div>
+              <p class="text-[10px] font-bold tracking-[.25em] text-lime">SERVICE COMPARISON</p>
+              <h3 class="mt-2 text-xl font-bold">See what's included in each tier.</h3>
+            </div>
+            <span class="hidden text-[9px] text-gray-500 sm:block">← Swipe horizontally on mobile →</span>
+          </div>
+          <div class="comparison overflow-x-auto rounded-2xl border border-white/10">
+            <table class="min-w-[720px] w-full text-left text-xs">
+              <thead class="bg-white/[.025] text-gray-400">
+                <tr><th class="px-5 py-4">Feature</th><th class="px-5 py-4">Foundation</th><th class="px-5 py-4">Growth</th><th class="px-5 py-4">Transformation</th></tr>
+              </thead>
+              <tbody>
+                <tr class="border-t section-line"><td class="px-5 py-3">Business Diagnostic</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr class="border-t section-line"><td class="px-5 py-3">Market Analysis</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr class="border-t section-line"><td class="px-5 py-3">Strategic Roadmap</td><td>✓</td><td>✓</td><td>✓</td></tr>
+                <tr class="border-t section-line"><td class="px-5 py-3">Growth Strategy</td><td>—</td><td>✓</td><td>✓</td></tr>
+                <tr class="border-t section-line"><td class="px-5 py-3">KPI Architecture</td><td>—</td><td>✓</td><td>✓</td></tr>
+                <tr class="border-t section-line"><td class="px-5 py-3">Executive Advisory</td><td>—</td><td>—</td><td>✓</td></tr>
+                <tr class="border-t section-line"><td class="px-5 py-3">Implementation Support</td><td>—</td><td>—</td><td>✓</td></tr>
+                <tr class="border-t section-line"><td class="px-5 py-3">Weekly Leadership Sessions</td><td>—</td><td>—</td><td>✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="results" class="border-b section-line">
+      <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="text-[10px] font-bold tracking-[.25em] text-lime">PROVEN RESULTS</p>
+          <h2 class="mt-3 text-3xl font-black">Real impact. Measurable outcomes.</h2>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="reveal rounded-2xl border border-white/10 bg-panel p-7 text-center">
+            <div class="mx-auto metric-ring relative grid h-24 w-24 place-items-center rounded-full" style="--value:81%;"><span class="relative z-10 font-black">+31%</span></div>
+            <p class="mt-4 text-[10px] text-gray-500">REVENUE GROWTH</p>
+          </div>
+          <div class="reveal rounded-2xl border border-white/10 bg-panel p-7 text-center">
+            <div class="mx-auto metric-ring relative grid h-24 w-24 place-items-center rounded-full" style="--value:58%;"><span class="relative z-10 font-black">-42%</span></div>
+            <p class="mt-4 text-[10px] text-gray-500">OPERATIONAL COMPLEXITY</p>
+          </div>
+          <div class="reveal rounded-2xl border border-white/10 bg-panel p-7 text-center">
+            <div class="mx-auto metric-ring relative grid h-24 w-24 place-items-center rounded-full" style="--value:72%;"><span class="relative z-10 font-black">2.7×</span></div>
+            <p class="mt-4 text-[10px] text-gray-500">ROI INCREASE</p>
+          </div>
+          <div class="reveal rounded-2xl border border-white/10 bg-panel p-7 text-center">
+            <div class="mx-auto metric-ring relative grid h-24 w-24 place-items-center rounded-full" style="--value:91%;"><span class="relative z-10 font-black">91%</span></div>
+            <p class="mt-4 text-[10px] text-gray-500">CLIENT RETENTION</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Clients -->
+    <section id="clients" class="border-b section-line">
+      <div class="mx-auto max-w-7xl px-5 py-12 lg:px-8">
+        <p class="mb-7 text-center text-[10px] font-bold tracking-[.25em] text-lime">TRUSTED BY TEAMS BUILDING WHAT'S NEXT</p>
+        <div class="grid grid-cols-2 gap-8 text-center text-sm font-semibold text-gray-400 sm:grid-cols-3 lg:grid-cols-6">
+          <div>Google</div><div>Microsoft</div><div>Spotify</div><div>Notion</div><div>Airbnb</div><div>HubSpot</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Presentation -->
+    <section class="border-b section-line">
+      <div class="mx-auto grid max-w-7xl gap-8 px-5 py-20 lg:grid-cols-2 lg:items-center lg:px-8">
+        <div class="reveal">
+          <p class="text-[10px] font-bold tracking-[.25em] text-lime">THE STRATEGY DECK</p>
+          <h2 class="mt-3 text-3xl font-black sm:text-4xl">Strategic Growth Model</h2>
+          <p class="mt-4 max-w-lg text-sm leading-6 text-gray-400">A compact visual model showing how we move from uncertainty to measurable growth.</p>
+          <button class="cta mt-7 rounded-full border border-white/20 px-5 py-3 text-xs font-semibold">View Full Deck →</button>
+        </div>
+        <div class="reveal overflow-hidden rounded-2xl border border-white/10 bg-panel">
+          <div class="aspect-video grid-bg grid place-items-center p-8">
+            <div class="w-full">
+              <p class="text-[10px] text-lime">01 / 12</p>
+              <h3 class="mt-3 text-2xl font-black">STRATEGIC<br />GROWTH MODEL</h3>
+              <div class="mt-8 grid grid-cols-3 gap-2">
+                <div class="h-1 rounded bg-lime"></div><div class="h-1 rounded bg-white/10"></div><div class="h-1 rounded bg-white/10"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="border-b section-line">
+      <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8">
+        <div class="reveal mb-10">
+          <p class="text-[10px] font-bold tracking-[.25em] text-lime">CLIENT STORIES</p>
+          <h2 class="mt-3 text-3xl font-black">What clients say.</h2>
+        </div>
+        <div class="grid gap-4 lg:grid-cols-2">
+          <article class="reveal rounded-2xl border border-white/10 bg-panel p-7">
+            <div class="flex items-center justify-between"><span class="font-bold">Acme Corp</span><span class="text-[9px] text-gray-500">CLIENT SUCCESS SCORE 91%</span></div>
+            <blockquote class="mt-8 text-xl font-semibold leading-8">“We entered with five competing priorities and left with one clear growth strategy.”</blockquote>
+            <div class="mt-7 h-1 rounded bg-white/10"><div class="h-full w-[91%] rounded bg-lime"></div></div>
+            <div class="mt-4 text-[10px] text-gray-500">STRATEGY CLARITY · +31% REVENUE GROWTH</div>
+          </article>
+          <article class="reveal rounded-2xl border border-white/10 bg-panel p-7">
+            <div class="flex items-center justify-between"><span class="font-bold">Vertex</span><span class="text-[9px] text-gray-500">CLIENT SUCCESS SCORE 89%</span></div>
+            <blockquote class="mt-8 text-xl font-semibold leading-8">“The operational redesign gave our leadership team room to focus on the work that actually moves the business.”</blockquote>
+            <div class="mt-7 h-1 rounded bg-white/10"><div class="h-full w-[89%] rounded bg-lime"></div></div>
+            <div class="mt-4 text-[10px] text-gray-500">OPERATIONS · -42% COMPLEXITY</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation -->
+    <section id="consultation">
+      <div class="mx-auto max-w-7xl px-5 py-20 lg:px-8 lg:py-28">
+        <div class="grid gap-12 lg:grid-cols-[.8fr_1.2fr]">
+          <div class="reveal">
+            <p class="text-[10px] font-bold tracking-[.25em] text-lime">LET'S CONNECT</p>
+            <h2 class="mt-4 text-4xl font-black uppercase leading-none tracking-tight sm:text-6xl">Find the<br />constraint.</h2>
+            <p class="mt-6 max-w-md text-sm leading-6 text-gray-400">Tell us what you're trying to solve. We'll use the first conversation to identify whether we're the right fit.</p>
+          </div>
+
+          <form id="consultationForm" class="reveal rounded-2xl border border-white/10 bg-panel p-6 sm:p-8" novalidate>
+            <div id="successMessage" class="mb-6 hidden rounded-xl border border-lime/30 bg-lime/5 p-4 text-sm text-lime">
+              Thanks. Your consultation request has been captured in this prototype.
+            </div>
+            <div class="grid gap-5 sm:grid-cols-2">
+              <label class="text-xs text-gray-400">Full name
+                <input name="name" required minlength="2" class="mt-2 w-full rounded-lg px-4 py-3 text-sm text-white" placeholder="Your name" />
+                <span class="validation mt-1 hidden text-[10px] text-red-400">Please enter your name.</span>
+              </label>
+              <label class="text-xs text-gray-400">Work email
+                <input name="email" type="email" required class="mt-2 w-full rounded-lg px-4 py-3 text-sm text-white" placeholder="you@company.com" />
+                <span class="validation mt-1 hidden text-[10px] text-red-400">Enter a valid email.</span>
+              </label>
+              <label class="text-xs text-gray-400">Company
+                <input name="company" required class="mt-2 w-full rounded-lg px-4 py-3 text-sm text-white" placeholder="Company name" />
+                <span class="validation mt-1 hidden text-[10px] text-red-400">Please enter your company.</span>
+              </label>
+              <label class="text-xs text-gray-400">What are you trying to solve?
+                <select name="problem" required class="mt-2 w-full rounded-lg px-4 py-3 text-sm text-white">
+                  <option value="">Select one</option>
+                  <option>Growth</option><option>Operations</option><option>Strategy</option><option>Leadership</option>
+                </select>
+                <span class="validation mt-1 hidden text-[10px] text-red-400">Choose an area.</span>
+              </label>
+            </div>
+            <label class="mt-5 block text-xs text-gray-400">Tell us briefly
+              <textarea name="message" required minlength="20" rows="5" class="mt-2 w-full rounded-lg px-4 py-3 text-sm text-white" placeholder="What is the constraint you're facing?"></textarea>
+              <span class="validation mt-1 hidden text-[10px] text-red-400">Please provide at least 20 characters.</span>
+            </label>
+            <button type="submit" class="cta mt-6 w-full rounded-full bg-lime px-5 py-4 text-xs font-black text-black">
+              BOOK A CONSULTATION <span class="arrow">→</span>
+            </button>
+            <p class="mt-4 text-center text-[10px] text-gray-600">Static prototype. No data is sent to a server.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t section-line">
+    <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-8 text-[10px] text-gray-600 sm:flex-row sm:items-center sm:justify-between lg:px-8">
+      <span class="font-bold tracking-[.2em] text-gray-400">CONSULTING</span>
+      <span>Strategic clarity · measurable growth</span>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal-on-scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+
+    // Lightweight native validation cues
+    const form = document.getElementById("consultationForm");
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      let valid = true;
+
+      form.querySelectorAll("[required]").forEach(field => {
+        const message = field.parentElement.querySelector(".validation");
+        if (!field.checkValidity()) {
+          valid = false;
+          if (message) message.classList.remove("hidden");
+        } else if (message) {
+          message.classList.add("hidden");
+        }
+      });
+
+      if (!valid) {
+        const firstInvalid = form.querySelector(":invalid");
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      document.getElementById("successMessage").classList.remove("hidden");
+      form.reset();
+      window.scrollTo({ top: form.getBoundingClientRect().top + window.scrollY - 120, behavior: "smooth" });
+    });
+
+    form.querySelectorAll("[required]").forEach(field => {
+      field.addEventListener("input", () => {
+        const message = field.parentElement.querySelector(".validation");
+        if (field.checkValidity() && message) message.classList.add("hidden");
+      });
+      field.addEventListener("change", () => {
+        const message = field.parentElement.querySelector(".validation");
+        if (field.checkValidity() && message) message.classList.add("hidden");
+      });
+    });
+  </script>
+</body>
+</html>
